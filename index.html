@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRUIT LOOP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section id="homeScreen" class="screen home-screen">
+    <header class="topbar">
+      <div class="brand">FRUIT <span>LOOP</span></div>
+      <div class="player-label">PLAYER <strong>GUEST</strong></div>
+    </header>
+
+    <main class="home-content">
+      <div class="home-copy">
+        <p class="eyebrow">RHYTHM EXPERIENCE</p>
+        <h1>FEEL THE<br><span>RHYTHM.</span></h1>
+        <p class="home-description">Enter a new rhythm universe. Find your flow and beat your limits.</p>
+        <div class="home-actions">
+          <button id="homePlayBtn" class="primary-button">▶ PLAY</button>
+          <button id="homeRankingBtn" class="outline-button">🏆 RANKING</button>
+          <button id="homeSettingsBtn" class="outline-button">⚙ SETTINGS</button>
+          <button id="homeEditorBtn" class="outline-button">＋ CREATE MAP</button>
+        </div>
+      </div>
+      <div class="home-visual" aria-hidden="true">
+        <div class="visual-card visual-card-back">01</div>
+        <div class="visual-card visual-card-middle">02</div>
+        <div class="visual-card visual-card-front">
+          <div class="visual-ring"></div>
+          <strong>FRUIT LOOP</strong>
+          <span>NEON EXPERIENCE</span>
+        </div>
+      </div>
+    </main>
+    <footer class="home-footer"><span>FRUIT LOOP PROJECT</span><span>VERSION 1.4</span></footer>
+  </section>
+
+  <section id="settingsScreen" class="screen subpage" hidden>
+    <header class="subpage-header">
+      <button id="settingsBackBtn" class="back-button">← BACK</button>
+      <div class="subpage-title"><span>FRUIT LOOP</span><h1>SETTINGS</h1></div>
+      <span class="header-note">VERSION 1.4</span>
+    </header>
+    <main class="settings-content">
+      <div class="page-intro"><p class="eyebrow">PERSONALIZATION</p><h2>YOUR <span>EXPERIENCE.</span></h2><p>Configure your gameplay preferences.</p></div>
+      <section class="settings-section">
+        <div class="section-heading"><b>01</b><div><h3>GAMEPLAY</h3><p>Adjust your game mechanics.</p></div></div>
+        <div class="setting-row"><div><strong>DASH POWER</strong><small>Speed multiplier while holding Shift.</small></div><select id="dashPowerSelect"><option value="2.5">2.5x</option><option value="3.8" selected>3.8x</option><option value="5">5.0x</option><option value="6">6.0x</option></select></div>
+        <div class="setting-row"><div><strong>BLOCK SPEED</strong><small>How fast blocks travel toward the player.</small></div><select id="blockSpeedSelect"><option value="125">SLOW</option><option value="165" selected>NORMAL</option><option value="210">FAST</option><option value="260">EXTREME</option></select></div>
+        <div class="setting-row"><div><strong>COUNTDOWN</strong><small>Time before a run starts or resumes.</small></div><select id="countdownSelect"><option value="3" selected>3 SECONDS</option><option value="5">5 SECONDS</option></select></div>
+      </section>
+      <section class="settings-section">
+        <div class="section-heading"><b>02</b><div><h3>VISUAL</h3><p>Customize visual effects.</p></div></div>
+        <div class="setting-row"><div><strong>DASH TRAIL</strong><small>Show the luminous trail while dashing.</small></div><label class="toggle"><input type="checkbox" id="trailToggle" checked><span></span></label></div>
+      </section>
+      <section class="settings-section">
+        <div class="section-heading"><b>03</b><div><h3>CONTROLS</h3><p>Default keyboard controls.</p></div></div>
+        <div class="control-row"><span>MOVEMENT</span><div><kbd>A</kbd><kbd>D</kbd><em>OR</em><kbd>←</kbd><kbd>→</kbd></div></div>
+        <div class="control-row"><span>INFINITE DASH</span><kbd>SHIFT</kbd></div>
+        <div class="control-row"><span>QUICK DASH</span><kbd>SPACE</kbd></div>
+        <div class="control-row"><span>PAUSE</span><kbd>ESC</kbd></div>
+      </section>
+      <div class="settings-bottom"><span>SETTINGS APPLY TO THE CURRENT SESSION</span><button id="settingsResetBtn" class="small-outline-button">RESET DEFAULTS</button></div>
+    </main>
+  </section>
+
+  <section id="editorScreen" class="screen subpage" hidden>
+    <header class="subpage-header">
+      <button id="editorBackBtn" class="back-button">← BACK</button>
+      <div class="subpage-title"><span>FRUIT LOOP</span><h1>BEATMAP EDITOR</h1></div>
+      <span class="header-note">TIMING STUDIO</span>
+    </header>
+    <main class="editor-content">
+      <div class="page-intro"><p class="eyebrow">CREATE YOUR OWN MAP</p><h2>BUILD THE <span>RHYTHM.</span></h2><p>Mapeie no tempo da música, use a grade de batidas e ajuste cada cubo com precisão.</p></div>
+
+      <section class="editor-section">
+        <div class="section-heading"><b>01</b><div><h3>IMPORT MUSIC</h3><p>Escolha uma música MP3, WAV ou outro formato de áudio aceito pelo navegador.</p></div></div>
+        <div class="import-controls"><label for="musicFileInput" class="file-button">SELECT AUDIO</label><input id="musicFileInput" type="file" accept="audio/*"><span id="fileNameLabel" class="file-name">Nenhuma música selecionada</span></div>
+        <audio id="editorAudio" controls preload="metadata"></audio>
+        <div class="audio-meta"><span id="audioDurationLabel">DURATION: --:--</span><span id="editorStatus">Importe uma música para começar.</span></div>
+      </section>
+
+      <section class="editor-section">
+        <div class="section-heading"><b>02</b><div><h3>BEAT & TIMING</h3><p>Defina o BPM e o deslocamento da primeira batida para alinhar a grade à música.</p></div></div>
+        <div class="sync-toolbar">
+          <label class="sync-control"><span>BPM</span><input id="bpmInput" type="number" min="30" max="300" step="0.1" value="120"></label>
+          <label class="sync-control"><span>OFFSET (MS)</span><input id="offsetInput" type="number" min="-5000" max="5000" step="1" value="0"></label>
+          <label class="sync-control"><span>SNAP GRID</span><select id="snapSelect"><option value="off">OFF</option><option value="1/4">1/4 · BEAT</option><option value="1/8" selected>1/8</option><option value="1/16">1/16</option><option value="1/3">TRIPLET</option></select></label>
+          <button id="tapBpmBtn" class="small-outline-button" type="button">TAP BPM</button>
+        </div>
+        <div class="sync-explain"><span id="beatIntervalLabel">Beat: 0.500s · Grid: 0.250s</span><span>Use TAP BPM clicando no ritmo da música.</span></div>
+      </section>
+
+      <section class="editor-section">
+        <div class="section-heading"><b>03</b><div><h3>PLACE & PREVIEW CUBES</h3><p>Escolha a direção e a cor. Clique na faixa inferior da timeline para criar um cubo no instante desejado.</p></div></div>
+        <div class="editor-workspace">
+          <div><canvas id="editorCanvas" width="520" height="360"></canvas><p class="editor-help">A direção escolhida será usada pelo cubo quando ele chegar ao anel do jogador.</p></div>
+          <div class="note-tools">
+            <label for="noteColorSelect">CUBE COLOR</label>
+            <select id="noteColorSelect"><option value="#168BFF">BLUE</option><option value="#FF304F">RED</option></select>
+            <div class="selected-angle">SELECTED DIRECTION <strong id="selectedAngleLabel">TOP</strong></div>
+            <button id="addNoteBtn" class="primary-button" disabled>＋ ADD AT PLAYHEAD</button>
+            <button id="editorPlayBtn" class="outline-button" disabled>▶ PLAY / PAUSE</button>
+            <button id="editorStopBtn" class="small-outline-button" disabled>■ STOP</button>
+            <p class="note-timing-help">Atalhos: Espaço = play/pause · Delete = remover cubo selecionado · Clique com botão direito em um cubo para removê-lo.</p>
+            <button id="saveBeatmapBtn" class="save-button" disabled>SAVE BEATMAP</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="editor-section timeline-section">
+        <div class="timeline-heading"><strong>04 · TIMELINE / WAVEFORM</strong><span id="timelineTimeLabel">00:00.00 / 00:00.00</span></div>
+        <div class="timeline-zoom-row"><label for="timelineZoom">ZOOM</label><input id="timelineZoom" type="range" min="1" max="8" step="0.25" value="1"><span id="timelineZoomLabel">1.0×</span></div>
+        <canvas id="timelineCanvas" width="1200" height="230" aria-label="Timeline da música. Clique na faixa inferior para adicionar cubos."></canvas>
+        <div class="timeline-scroll-row"><span>SCROLL</span><input id="timelineScroll" type="range" min="0" max="0" step="0.01" value="0" disabled><span id="timelineWindowLabel">30s view</span></div>
+        <div class="timeline-legend"><span><i class="legend-wave"></i> WAVEFORM</span><span><i class="legend-beat"></i> BEAT</span><span><i class="legend-note"></i> CUBE</span><span><i class="legend-playhead"></i> PLAYHEAD</span></div>
+        <p class="timeline-help">Clique na parte superior para posicionar a música. Clique na faixa inferior para adicionar um cubo. Arraste um cubo para ajustar o tempo; clique com o botão direito para excluir.</p>
+      </section>
+
+      <section class="editor-section">
+        <div class="notes-heading"><div class="section-heading"><b>05</b><div><h3>YOUR CUBES</h3><p>Selecione um cubo para ir até ele na música ou remova os que não quiser.</p></div></div><div class="history-buttons"><button id="undoNoteBtn" class="small-outline-button" disabled>↶ UNDO</button><button id="redoNoteBtn" class="small-outline-button" disabled>↷ REDO</button></div></div>
+        <div id="editorNotesList" class="editor-notes-list"><p class="empty-notes">Nenhum cubo adicionado.</p></div>
+      </section>
+      <section class="editor-section save-map-section"><label for="mapNameInput">BEATMAP NAME</label><input id="mapNameInput" type="text" maxlength="50" placeholder="Example: KISS OF DEATH"><p class="save-note">Mapas e músicas ficam salvos localmente neste navegador. Você pode abrir um mapa salvo para continuar editando.</p></section>
+    </main>
+  </section>
+
+  <section id="rankingScreen" class="screen subpage" hidden>
+    <header class="subpage-header">
+      <button id="rankingBackBtn" class="back-button">← BACK</button>
+      <div class="subpage-title"><span>FRUIT LOOP</span><h1>RANKINGS</h1></div>
+      <span class="header-note">SEASON 01</span>
+    </header>
+    <main class="ranking-content">
+      <div class="page-intro"><p class="eyebrow">COMPETITIVE SYSTEM</p><h2>HALL OF <span>FAME.</span></h2><p>O ranking será exibido quando houver jogadores e pontuações reais.</p><div class="demo-label">RANKING ONLINE AINDA NÃO DISPONÍVEL</div></div>
+      <div class="ranking-stats"><div><span>GLOBAL PLAYERS</span><strong>0</strong><small>NO REGISTERED PLAYERS</small></div><div><span>YOUR RANK</span><strong>UNRANKED</strong><small>NO RECORD YET</small></div><div><span>REGIONAL BOARD</span><strong>COMING SOON</strong><small>ONLINE SYSTEM NOT CONNECTED</small></div></div>
+      <div class="ranking-controls"><div class="ranking-tabs"><button id="globalTabBtn" class="ranking-tab active">GLOBAL RANKING</button><button id="regionalTabBtn" class="ranking-tab">REGIONAL RANKING</button></div><div id="regionFilter" class="region-filter" hidden><label for="regionSelect">COUNTRY</label><select id="regionSelect"></select></div></div>
+      <section class="ranking-table-panel"><div class="ranking-table-title"><div><span id="rankingTypeLabel">WORLDWIDE</span><h3 id="rankingTableTitle">GLOBAL LEADERBOARD</h3></div><span>SEASON 01</span></div><div class="ranking-table"><div class="ranking-table-header"><span>POSITION</span><span>PLAYER</span><span>COUNTRY</span><span>SCORE</span><span>ACCURACY</span></div><div id="rankingRows"></div></div><div class="table-footer">FRUIT LOOP COMPETITIVE SYSTEM · WAITING FOR REAL SCORES</div></section>
+    </main>
+  </section>
+
+  <section id="selectScreen" class="screen subpage" hidden>
+    <header class="subpage-header"><button id="selectBackBtn" class="back-button">← BACK</button><div class="subpage-title"><span>FRUIT LOOP</span><h1>SONG SELECT</h1></div><button id="modsBtn" class="outline-button compact-button">MODS +</button></header>
+    <main class="select-layout">
+      <aside class="map-list-panel"><div class="panel-title">YOUR BEATMAPS</div><div id="savedMapList" class="saved-map-list"><p class="empty-maps">No saved maps yet. Use CREATE MAP to import a song.</p></div><button id="trainingBtn" class="training-button">PLAY TRAINING MODE</button></aside>
+      <section class="selected-map-panel"><div class="selected-art"><div class="selected-art-grid"></div><div class="selected-art-circle"></div><span>FRUIT LOOP</span></div><div class="selected-map-info"><div class="demo-label">LOCAL BEATMAP</div><h2 id="selectedMapTitle">SELECT A MAP</h2><p id="selectedMapSubtitle">IMPORT A SONG TO GET STARTED</p><div class="map-details"><div><span>ARTIST</span><strong>LOCAL FILE</strong></div><div><span>NOTES</span><strong id="selectedMapNotes">--</strong></div><div><span>LENGTH</span><strong id="selectedMapDuration">--:--</strong></div></div><button id="playSelectedBtn" class="primary-button" disabled>PLAY MAP →</button></div></section>
+      <aside class="leaderboard-panel"><div class="panel-title">MAP RANKING</div><p class="empty-maps">Local rankings will be available when scores are connected to an account.</p></aside>
+    </main>
+    <div id="modsModal" class="modal-overlay" hidden><div class="mods-window"><div class="modal-header"><h2>SELECT MODS</h2><button id="closeModsBtn" class="close-modal">✕</button></div><p>Visual preview only. These modifiers do not change gameplay yet.</p><div class="mods-grid"><button class="mod-option" data-mod="EZ">EZ · EASY</button><button class="mod-option" data-mod="HR">HR · HARD ROCK</button><button class="mod-option" data-mod="HD">HD · HIDDEN</button><button class="mod-option" data-mod="DT">DT · DOUBLE TIME</button><button class="mod-option" data-mod="HT">HT · HALF TIME</button><button class="mod-option" data-mod="FL">FL · FLASHLIGHT</button></div><div class="modal-footer"><span id="modsSummary">NONE</span><button id="confirmModsBtn" class="small-primary-button">CONFIRM</button></div></div></div>
+  </section>
+
+  <section id="gameScreen" class="screen game-screen" hidden>
+    <header class="game-topbar"><button id="returnToSelectBtn" class="back-button">← SONG SELECT</button><strong id="gameSongName">TRAINING MODE</strong><span>FRUIT LOOP</span></header>
+    <main class="game-container">
+      <div class="game-info"><span>SCORE: <strong id="score">0</strong></span><span>COMBO: <strong id="combo">0</strong></span><span class="miss-stat">MISS: <strong id="miss">0</strong></span></div>
+      <div class="game-area">
+        <canvas id="gameCanvas" width="900" height="600"></canvas>
+        <div id="pauseScreen" class="pause-screen" hidden><div class="pause-panel"><p class="pause-label">FRUIT LOOP</p><h2>PAUSED</h2><p class="pause-description">TAKE A BREATH</p><div class="pause-buttons"><button id="resumeBtn" class="continue-button">CONTINUE</button><button id="restartBtn" class="restart-button">RESTART</button><button id="pauseSongSelectBtn" class="restart-button">SONG SELECT</button></div><p class="pause-footer">PRESS ESC TO RESUME</p></div></div>
+      </div>
+      <p class="instructions">A / D or ← / → to move · Shift for infinite dash · Space for quick dash · Esc to pause</p>
+    </main>
+  </section>
+
+  <audio id="gameAudio" preload="auto"></audio>
+  <script src="game.js"></script>
+</body>
+</html>
